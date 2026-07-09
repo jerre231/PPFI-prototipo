@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel da Fila Virtual</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .box { border: 2px solid #333; display: inline-block; padding: 20px; border-radius: 10px; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Fila Virtual Ativa</h1>
+    <div class="box">
+        <h3>Escaneie para entrar na fila:</h3>
+        <img src="{{ url_for('static', filename='qrcode.png') }}?v=1" alt="QR Code da Fila" width="250">
+        <p>Ou acesse: <a href="{{ url }}">{{ url }}</a></p>
+    </div>
+    
+    <h2>Status Atual</h2>
+    <p><strong>Pessoas na fila:</strong> {{ total }}</p>
+    <p style="font-size: 24px; color: green;"><strong>Próximo a ser atendido: Senha {{ proximo }}</strong></p>
+
+    <hr style="width: 50%; margin: 30px auto;">
+    
+    <form action="/proximo" method="GET" style="display: inline;">
+        <button type="submit" style="background-color: #4CAF50; color: white;">Chamar Próximo</button>
+    </form>
+    <form action="/limpar" method="GET" style="display: inline;">
+        <button type="submit" style="background-color: #f44336; color: white;">Resetar Fila</button>
+    </form>
+</body>
+</html>

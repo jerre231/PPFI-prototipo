@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Posição na Fila</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f9f9f9; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        .numero { font-size: 48px; font-weight: bold; color: #007BFF; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Sua Senha é:</h2>
+        <div class="numero">{{ senha }}</div>
+        
+        {% if posicao %}
+            <p>Você está na posição <strong>{{ posicao }}º</strong> da fila.</p>
+            <p>Aguarde sua vez e mantenha esta página aberta!</p>
+            <button onclick="window.location.reload();">Atualizar Posição</button>
+        {% else %}
+            <p style="color: red; font-size: 18px;">{{ mensagem }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
